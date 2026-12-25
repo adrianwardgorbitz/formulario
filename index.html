@@ -261,9 +261,11 @@ html,body{overflow-x:clip}
   .hero-cta .btn{flex:1 1 100%}
   .path .alt{padding:14px 8px;font-size:1.02rem}
   /* Hero: titular legible y foto protagonista a todo el ancho */
-  .hero-grid{gap:30px;padding-top:38px;padding-bottom:50px}
-  .hero h1{font-size:clamp(2.45rem,12vw,3.1rem);margin-top:20px;overflow-wrap:break-word}
-  .hero .quote{font-size:1.24rem;max-width:100%}
+  .hero-grid{gap:30px;padding-top:26px;padding-bottom:50px}
+  .hero h1{font-size:clamp(2.35rem,11.5vw,3rem);margin-top:14px;overflow-wrap:break-word}
+  .hero .quote{font-size:1.2rem;max-width:100%;margin-top:18px}
+  .hero .sub{margin-top:10px}
+  .hero-cta{margin-top:22px}
   .hero .sub{max-width:100%}
   .pill{max-width:100%}
   .hero .sub{font-size:1.06rem}
@@ -647,16 +649,15 @@ html,body{overflow-x:clip}
             </div>
             <div>
               <label for="email">Tu correo</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+              <input id="email" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
             </div>
-            <button class="btn btn-grad" type="submit">Quiero recibirlo</button>
-            <p class="fine" id="mailFine">En este borrador el formulario aún no está conectado a la lista: al enviar, te preparo el mensaje para confirmarlo por WhatsApp o correo.</p>
+            <button class="btn btn-grad" type="submit" id="mailSubmit">Quiero recibirlo</button>
+            <p class="fine" id="mailFine">Sin spam. Ideas, reflexiones e historias para crecer, y puedes darte de baja cuando quieras.</p>
           </form>
           <div id="mailResult" role="status" aria-live="polite">
             <p id="mailResultText"></p>
             <div class="row">
-              <a class="btn btn-grad" id="mailWa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
-              <a class="btn btn-ghost" id="mailMail" href="#">Confirmar por correo</a>
+              <a class="btn btn-grad" id="mailWa" href="https://wa.me/51990990028?text=Hola%20Adrian%2C%20quiero%20emprender%20contigo" target="_blank" rel="noopener">O háblame por WhatsApp</a>
             </div>
           </div>
         </div>
@@ -734,27 +735,56 @@ html,body{overflow-x:clip}
 
 <script>
 (function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzcSVZCL-SqEoFRY6ZpEF6kIxEpMOAvCIw_cFkVsO9ADF28TYBdliLb4BbpQOuNAgbJvg/exec';
   var form=document.getElementById('mailForm');
   var result=document.getElementById('mailResult');
   var resultText=document.getElementById('mailResultText');
   var wa=document.getElementById('mailWa');
-  var mail=document.getElementById('mailMail');
   var fine=document.getElementById('mailFine');
+  var submit=document.getElementById('mailSubmit');
+  var sending=false;
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
+    if(sending)return;
     var nombre=document.getElementById('nombre').value.trim();
-    var email=document.getElementById('email').value.trim();
-    if(!nombre||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    var correo=document.getElementById('email').value.trim();
+    if(!nombre||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){
       fine.textContent='Revisa tu nombre y tu correo: necesito ambos, con un correo válido, para sumarte.';
       fine.style.color='#fda4af';
       return;
     }
-    var msg='Hola Adrian, soy '+nombre+'. Quiero sumarme a tu correo general (ideas, reflexiones e historias). Mi correo es '+email+'.';
+    var msg='Hola Adrian, soy '+nombre+'. Quiero sumarme a tu correo general (ideas, reflexiones e historias). Mi correo es '+correo+'.';
     wa.href='https://wa.me/51990990028?text='+encodeURIComponent(msg);
-    mail.href='mailto:contacto@adrianward.es?subject='+encodeURIComponent('Quiero sumarme a tu correo general')+'&body='+encodeURIComponent(msg);
-    resultText.textContent='¡Gracias, '+nombre.split(' ')[0]+'! Confirma tu registro con un toque y quedas dentro:';
-    result.classList.add('show');
-    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    sending=true;
+    submit.disabled=true;
+    submit.textContent='Enviando…';
+    fine.textContent='Guardando tu registro…';
+    fine.style.color='';
+    var body=new URLSearchParams();
+    body.append('nombre',nombre);
+    body.append('correo',correo);
+    body.append('origen','adrianward.es');
+    fetch(ENDPOINT,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:body.toString()
+    }).then(function(){
+      form.reset();
+      fine.textContent='Sin spam. Ideas, reflexiones e historias para crecer, y puedes darte de baja cuando quieras.';
+      resultText.textContent='¡Gracias, '+nombre.split(' ')[0]+'! Ya quedaste dentro de mi correo general. Revisa tu bandeja: te llega un correo de confirmación. Y si prefieres hablar directo conmigo, escríbeme por WhatsApp:';
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){
+      fine.textContent='Sin spam. Ideas, reflexiones e historias para crecer, y puedes darte de baja cuando quieras.';
+      resultText.textContent='No pude guardar tu registro en este momento. No te quedes fuera: escríbeme por WhatsApp y te sumo personalmente.';
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth',block:'center'});
+    }).then(function(){
+      sending=false;
+      submit.disabled=false;
+      submit.textContent='Quiero recibirlo';
+    });
   });
 })();
 </script>
