@@ -316,15 +316,16 @@ html,body{overflow-x:clip}
   /* Botones grandes, de ancho completo y fáciles de tocar */
   .btn{min-height:58px;padding:16px 22px;font-size:1.05rem;width:100%}
   .nav .btn{width:auto;min-height:48px;padding:12px 20px;font-size:1rem}
-  .hero-cta{gap:12px;margin-top:28px}
+  .hero-cta{gap:8px;margin-top:20px}
   .hero-cta .btn{flex:1 1 100%}
+  .hero .hero-cta .btn-ghost{min-height:44px;padding:9px 16px;background:transparent;border-color:transparent;text-decoration:underline;font-size:.98rem}
   .path .alt{padding:14px 8px;font-size:1.02rem}
   /* Hero: titular legible y foto protagonista a todo el ancho */
   .hero-grid{gap:30px;padding-top:26px;padding-bottom:50px}
   .hero h1{font-size:clamp(2.35rem,11.5vw,3rem);margin-top:14px;overflow-wrap:break-word}
   .hero .quote{font-size:1.2rem;max-width:100%;margin-top:18px}
   .hero .sub{margin-top:10px}
-  .hero-cta{margin-top:22px}
+  .hero-cta{margin-top:18px}
   .hero .sub{max-width:100%}
   .pill{max-width:100%}
   .hero .sub{font-size:1.06rem}
@@ -370,6 +371,14 @@ html,body{overflow-x:clip}
 }
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1109317001774997');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1109317001774997&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -397,11 +406,11 @@ html,body{overflow-x:clip}
         <span class="pill"><i></i> De Lima al mundo · Negocio 100% online</span>
         <h1 class="display">Emprende<br><span class="outline">con</span> <span class="grad-text">Adrian Ward</span></h1>
         <p class="quote">«Todo ser humano tiene un anhelo de crecer y un miedo a descender.»</p>
-        <p class="sub">Soy Adrian Ward. En 2011 dije sí cuando todos los demás dijeron no, y construí un negocio 100% online con las <b>bebidas funcionales de FuXion</b>. Hoy gestionamos en equipo más de 20.000 clientes en 15 países. Aquí puedes emprender conmigo, con acompañamiento real, o empezar como cliente.</p>
         <div class="hero-cta">
           <a class="btn btn-grad" href="#caminos">Quiero emprender</a>
           <a class="btn btn-ghost" href="#fuxion">Ver productos y catálogos</a>
         </div>
+        <p class="sub">Soy Adrian Ward. En 2011 dije sí cuando todos los demás dijeron no, y construí un negocio 100% online con las <b>bebidas funcionales de FuXion</b>. Hoy gestionamos en equipo más de 20.000 clientes en 15 países. Aquí puedes emprender conmigo, con acompañamiento real, o empezar como cliente.</p>
         <div class="hero-facts">
           <span>$60M en ventas acumuladas</span>
           <span>20.000+ clientes al mes</span>
