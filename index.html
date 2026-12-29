@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var _p=new URLSearchParams(window.location.search).get('p');if(_p&&_p.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40))document.documentElement.classList.add('enlace-personal-alvaro');}catch(e){}</script>
 <style>
 :root{
   --ink:#0a0618; --ink2:#140b2e; --paper:#ffffff; --mist:#f5f3fa;
@@ -111,6 +112,14 @@ a{color:inherit}
 .btn-wa:hover{filter:brightness(1.08)}
 /* Pop-up del video */
 dialog#videoDialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+/* Vista personal ?p=CODIGO#alvaro: sin miniatura del video, solo boton grande */
+html.enlace-personal-alvaro .poster-btn{display:none!important}
+html.enlace-personal-alvaro .video-cta{margin-top:36px}
+html.enlace-personal-alvaro .video-cta [data-open-video]{font-size:0;min-height:68px;padding:20px 40px}
+html.enlace-personal-alvaro .video-cta [data-open-video]::after{content:'Ver presentación';font-size:1.35rem;font-weight:800;line-height:1.1}
+.alvaro-ig{margin:16px 0 0;color:#cfc8e8;font-weight:600}
+.alvaro-ig a{color:#f9a8d4;font-weight:800;text-decoration:none}
+.alvaro-ig a:hover{text-decoration:underline}
 dialog#videoDialog::backdrop{background:rgba(5,2,16,.82);backdrop-filter:blur(4px)}
 .pop{width:min(920px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;
   background:linear-gradient(165deg,#140b2e,#1b0b3d 55%,#0a2a3a);color:#fff;border:1px solid rgba(255,255,255,.2);
@@ -594,6 +603,7 @@ html,body{overflow-x:clip}
         <button class="btn btn-grad" type="button" data-open-video aria-haspopup="dialog">Ver la presentación de Álvaro</button>
         <a class="btn btn-ghost" href="https://wa.me/51990990028?text=Hola%20Adrian%2C%20quiero%20ver%20la%20presentaci%C3%B3n%20de%20%C3%81lvaro%20Z%C3%BA%C3%B1iga%20y%20emprender%20contigo" target="_blank" rel="noopener">Hablar por WhatsApp</a>
       </div>
+      <p class="alvaro-ig">Instagram de Álvaro: <a href="https://www.instagram.com/alvaroxuniga/" target="_blank" rel="noopener">@alvaroxuniga</a></p>
       <p class="note" style="color:#bdb3dd">Al abrir el video puedes dejarme tu nombre y tu correo justo debajo, o escribirme directo por WhatsApp. Sin salir de la presentación.</p>
     </div>
   </section>
@@ -870,6 +880,8 @@ html,body{overflow-x:clip}
       <p class="pop-fine" id="popFine">Te sumo a mi correo general (ideas, reflexiones e historias) y te llega un correo de confirmación. Sin spam.</p>
     </form>
 
+    <p class="alvaro-ig">Instagram de Álvaro: <a href="https://www.instagram.com/alvaroxuniga/" target="_blank" rel="noopener">@alvaroxuniga</a></p>
+
     <div id="popResult" role="status" aria-live="polite">
       <p id="popResultText"></p>
       <a class="btn btn-wa" id="popResultWa" href="https://wa.me/51990990028?text=Hola%20Adrian%2C%20vi%20la%20presentaci%C3%B3n%20de%20%C3%81lvaro%20Z%C3%BA%C3%B1iga%20y%20quiero%20emprender%20contigo" target="_blank" rel="noopener">Seguir por WhatsApp</a>
@@ -1001,16 +1013,6 @@ html,body{overflow-x:clip}
   });
   dialog.addEventListener('close',function(){video.pause();});
 
-  /* Enlace personal ?p=CODIGO#alvaro: abre directo el popup de Álvaro.
-     Sin parametro p la pagina se comporta como siempre. El aviso de
-     apertura sigue en su propio script, sin cambios. */
-  try{
-    var pAuto=new URLSearchParams(window.location.search).get('p');
-    if(pAuto&&pAuto.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)){
-      openVideo(null);
-    }
-  }catch(e){}
-
   popForm.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(popSending)return;
@@ -1093,33 +1095,39 @@ html,body{overflow-x:clip}
 })();
 </script>
 <script>
-/* Aviso de apertura del enlace personal ?p=CODIGO#alvaro.
-   Sin cookies ni almacenamiento persistente: solo codigo, hora y tipo de dispositivo.
-   Se registra en el mismo Sheet del formulario y Muse avisa a Adrian. */
+/* Aviso a Adrian SOLO cuando el prospecto hace clic en "Ver presentación"
+   del enlace personal ?p=CODIGO#alvaro. Abrir la pagina no avisa.
+   Sin cookies: solo codigo, hora y tipo de dispositivo, una vez por
+   codigo por dia. Se registra en el mismo Sheet del formulario. */
 (function(){
   try{
     var p=new URLSearchParams(window.location.search).get('p');
     if(!p)return;
     p=p.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
     if(!p||p==='adrian'||p==='prueba')return;
-    var key='apertura-alvaro-'+p;
-    var now=Date.now();
-    try{
-      var last=parseInt(window.sessionStorage.getItem(key)||'0',10);
-      if(last&&now-last<10*60*1000)return;
-      window.sessionStorage.setItem(key,String(now));
-    }catch(e){}
-    var ua=navigator.userAgent||'';
-    var device=/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Android/i.test(ua)?'Android':/Mobile/i.test(ua)?'movil':'computadora';
-    var body=new URLSearchParams();
-    body.append('nombre','APERTURA '+p);
-    body.append('correo','apertura+'+p+'@adrianward.es');
-    body.append('origen','Apertura enlace Alvaro ?p='+p+' · '+device+' · '+new Date().toISOString());
-    fetch('https://script.google.com/macros/s/AKfycbzcSVZCL-SqEoFRY6ZpEF6kIxEpMOAvCIw_cFkVsO9ADF28TYBdliLb4BbpQOuNAgbJvg/exec',{
-      method:'POST',mode:'no-cors',keepalive:true,
-      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-      body:body.toString()
-    }).catch(function(){});
+    var btn=document.querySelector('.video-cta [data-open-video]');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      try{
+        var today=new Date().toISOString().slice(0,10);
+        var key='clic-alvaro-'+p+'-'+today;
+        try{
+          if(window.localStorage.getItem(key))return;
+          window.localStorage.setItem(key,'1');
+        }catch(e){}
+        var ua=navigator.userAgent||'';
+        var device=/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Android/i.test(ua)?'Android':/Mobile/i.test(ua)?'movil':'computadora';
+        var body=new URLSearchParams();
+        body.append('nombre','APERTURA '+p);
+        body.append('correo','apertura+'+p+'@adrianward.es');
+        body.append('origen','Clic en Ver presentación enlace Alvaro ?p='+p+' · '+device+' · '+new Date().toISOString());
+        fetch('https://script.google.com/macros/s/AKfycbzcSVZCL-SqEoFRY6ZpEF6kIxEpMOAvCIw_cFkVsO9ADF28TYBdliLb4BbpQOuNAgbJvg/exec',{
+          method:'POST',mode:'no-cors',keepalive:true,
+          headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+          body:body.toString()
+        }).catch(function(){});
+      }catch(e){}
+    });
   }catch(e){}
 })();
 </script>
