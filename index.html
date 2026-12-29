@@ -1082,5 +1082,36 @@ html,body{overflow-x:clip}
   document.getElementById('cookieNecessary').addEventListener('click',function(){choose('solo-necesario');});
 })();
 </script>
+<script>
+/* Aviso de apertura del enlace personal ?p=CODIGO#alvaro.
+   Sin cookies ni almacenamiento persistente: solo codigo, hora y tipo de dispositivo.
+   Se registra en el mismo Sheet del formulario y Muse avisa a Adrian. */
+(function(){
+  try{
+    var p=new URLSearchParams(window.location.search).get('p');
+    if(!p)return;
+    p=p.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
+    if(!p||p==='adrian'||p==='prueba')return;
+    var key='apertura-alvaro-'+p;
+    var now=Date.now();
+    try{
+      var last=parseInt(window.sessionStorage.getItem(key)||'0',10);
+      if(last&&now-last<10*60*1000)return;
+      window.sessionStorage.setItem(key,String(now));
+    }catch(e){}
+    var ua=navigator.userAgent||'';
+    var device=/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Android/i.test(ua)?'Android':/Mobile/i.test(ua)?'movil':'computadora';
+    var body=new URLSearchParams();
+    body.append('nombre','APERTURA '+p);
+    body.append('correo','apertura+'+p+'@adrianward.es');
+    body.append('origen','Apertura enlace Alvaro ?p='+p+' · '+device+' · '+new Date().toISOString());
+    fetch('https://script.google.com/macros/s/AKfycbzcSVZCL-SqEoFRY6ZpEF6kIxEpMOAvCIw_cFkVsO9ADF28TYBdliLb4BbpQOuNAgbJvg/exec',{
+      method:'POST',mode:'no-cors',keepalive:true,
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:body.toString()
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
