@@ -391,15 +391,23 @@ html,body{overflow-x:clip}
   .path,.model,.card,.ally-list,.post-body,.cat,.mail{padding-left:20px;padding-right:20px}
 }
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* Consentimiento y legales */
+.privacy-check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:600;color:#e7e2f7;cursor:pointer}
+.privacy-check input[type="checkbox"]{width:20px;height:20px;min-height:20px;flex:none;margin:2px 0 0;padding:0;accent-color:#e91e7f;cursor:pointer}
+.privacy-check a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.cookie-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:720px;margin:0 auto;background:#160a33;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.cookie-banner[hidden]{display:none}
+.cookie-banner p{margin:0;color:#e7e2f7}
+.cookie-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cookie-actions button{flex:1 1 180px;min-height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font:inherit;font-weight:800;cursor:pointer;padding:12px 18px}
+.cookie-accept{background:var(--grad);color:#fff;border-color:transparent}
+.cookie-necessary{background:transparent;color:#fff}
+@media(max-width:640px){.cookie-banner{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1109317001774997');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1109317001774997&ev=PageView&noscript=1" alt=""></noscript>
-<!-- End Meta Pixel Code -->
+<!-- Medición solo tras consentimiento: ver banner al final del body -->
+<!-- Google Analytics G-V8Q58N2QYK y píxel Meta 1109317001774997: no cargar sin consentimiento -->
 </head>
 <body>
 
@@ -756,6 +764,7 @@ fbq('track','PageView');
               <label for="email">Tu correo</label>
               <input id="email" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
             </div>
+            <div class="privacy-check"><input id="mailPrivacy" name="privacidad" type="checkbox" required><span><label for="mailPrivacy">Acepto la</label> <a href="https://limitlex.adrianward.es/privacidad/" target="_blank" rel="noopener">política de privacidad</a></span></div>
             <button class="btn btn-grad" type="submit" id="mailSubmit">Quiero recibirlo</button>
             <p class="fine" id="mailFine">Sin spam. Ideas, reflexiones e historias para crecer, y puedes darte de baja cuando quieras.</p>
           </form>
@@ -827,6 +836,9 @@ fbq('track','PageView');
         <a href="https://beacons.ai/adrianward/adrianysiquierosercliente" target="_blank" rel="noopener">Catálogos FuXion</a>
         <a href="https://limitlex.adrianward.es/" target="_blank" rel="noopener">LimitleX Perú</a>
         <a href="https://www.ifuxion.com/adrianward/enrollment/enrollmentconfiguration?CustomerTypeID=1" target="_blank" rel="noopener">Emprender</a>
+        <a href="https://limitlex.adrianward.es/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a>
+        <a href="https://limitlex.adrianward.es/privacidad/" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://limitlex.adrianward.es/cookies/" target="_blank" rel="noopener">Cookies</a>
       </nav>
     </div>
     <p class="disclaimer">Los productos de Fuxion y LimitleX no son medicamentos y no están destinados a diagnosticar, tratar, curar ni prevenir enfermedades. Los resultados de negocio varían según el esfuerzo y la constancia de cada persona; no se garantizan ingresos. Precios y disponibilidad se confirman al momento de la consulta.</p>
@@ -859,6 +871,7 @@ fbq('track','PageView');
           <input id="popEmail" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
         </label>
       </div>
+      <div class="privacy-check"><input id="popPrivacy" name="privacidad" type="checkbox" required><span><label for="popPrivacy">Acepto la</label> <a href="https://limitlex.adrianward.es/privacidad/" target="_blank" rel="noopener">política de privacidad</a></span></div>
       <div class="pop-actions">
         <button class="btn btn-grad" type="submit" id="popSubmit">Quiero emprender con Adrian</button>
         <a class="btn btn-wa" id="popWa" href="https://wa.me/51990990028?text=Hola%20Adrian%2C%20vi%20la%20presentaci%C3%B3n%20de%20%C3%81lvaro%20Z%C3%BA%C3%B1iga%20y%20quiero%20emprender%20contigo" target="_blank" rel="noopener">
@@ -912,6 +925,12 @@ fbq('track','PageView');
     if(sending)return;
     var nombre=document.getElementById('nombre').value.trim();
     var correo=document.getElementById('email').value.trim();
+    if(!document.getElementById('mailPrivacy').checked){
+      fine.textContent='Marca la casilla de privacidad para poder sumarte a mi correo general.';
+      fine.style.color='#fda4af';
+      document.getElementById('mailPrivacy').focus();
+      return;
+    }
     if(!nombre||!validEmail(correo)){
       fine.textContent='Revisa tu nombre y tu correo: necesito ambos, con un correo válido, para sumarte.';
       fine.style.color='#fda4af';
@@ -999,6 +1018,12 @@ fbq('track','PageView');
     if(popSending)return;
     var nombre=popNombre.value.trim();
     var correo=popEmail.value.trim();
+    if(!document.getElementById('popPrivacy').checked){
+      popFine.textContent='Marca la casilla de privacidad para poder contactarte. O háblame directo por WhatsApp.';
+      popFine.style.color='#fda4af';
+      document.getElementById('popPrivacy').focus();
+      return;
+    }
     if(!nombre||!validEmail(correo)){
       popFine.textContent='Revisa tu nombre y tu correo: necesito ambos, con un correo válido, para contactarte. O háblame directo por WhatsApp.';
       popFine.style.color='#fda4af';
@@ -1027,6 +1052,46 @@ fbq('track','PageView');
       popSubmit.textContent='Quiero emprender con Adrian';
     });
   });
+})();
+</script>
+
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentimiento de cookies" hidden>
+  <p>Usamos cookies para medir visitas y clics y entender qué productos interesan. Puedes aceptar o seguir sin cookies de medición. <a href="https://limitlex.adrianward.es/cookies/" target="_blank" rel="noopener">Política de cookies</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-accept" id="cookieAccept">Aceptar</button>
+    <button type="button" class="cookie-necessary" id="cookieNecessary">Solo lo necesario</button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='adrianward-consentimiento-medicion';
+  var banner=document.getElementById('cookieBanner');
+  var loaded=false;
+  function loadMeasurement(){
+    if(loaded)return; loaded=true;
+    var ga=document.createElement('script');
+    ga.async=true;
+    ga.src='https://www.googletagmanager.com/gtag/js?id=G-V8Q58N2QYK';
+    document.head.appendChild(ga);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('js',new Date());
+    window.gtag('config','G-V8Q58N2QYK');
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init','1109317001774997');
+    window.fbq('track','PageView');
+  }
+  function choose(value){
+    try{window.localStorage.setItem(KEY,value);}catch(e){}
+    banner.hidden=true;
+    if(value==='aceptado')loadMeasurement();
+  }
+  var saved=null;
+  try{saved=window.localStorage.getItem(KEY);}catch(e){}
+  if(saved==='aceptado'){loadMeasurement();}
+  else if(saved!=='solo-necesario'){banner.hidden=false;}
+  document.getElementById('cookieAccept').addEventListener('click',function(){choose('aceptado');});
+  document.getElementById('cookieNecessary').addEventListener('click',function(){choose('solo-necesario');});
 })();
 </script>
 </body>
