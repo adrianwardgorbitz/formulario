@@ -1001,6 +1001,16 @@ html,body{overflow-x:clip}
   });
   dialog.addEventListener('close',function(){video.pause();});
 
+  /* Enlace personal ?p=CODIGO#alvaro: abre directo el popup de Álvaro.
+     Sin parametro p la pagina se comporta como siempre. El aviso de
+     apertura sigue en su propio script, sin cambios. */
+  try{
+    var pAuto=new URLSearchParams(window.location.search).get('p');
+    if(pAuto&&pAuto.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)){
+      openVideo(null);
+    }
+  }catch(e){}
+
   popForm.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(popSending)return;
